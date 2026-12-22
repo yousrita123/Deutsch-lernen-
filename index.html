@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172f49">
+<title>DeutschMe – Visual Wortschatz</title>
+<style>
+:root{--navy:#172f49;--gold:#e8bd70;--ink:#203247;--muted:#718096;--bg:#f5f7fa;--line:#e5eaf0;--white:#fff;--green:#24845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#172f49,#254c69);color:white;padding:22px max(18px,calc((100% - 1080px)/2)) 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:23px}.brand h1{font-size:22px;margin:0}.brand small{display:block;color:#d5e0ea;font-size:10px;letter-spacing:1.5px;margin-top:2px}.pill{border:1px solid #ffffff55;border-radius:30px;padding:7px 11px;font-size:12px;color:#f5e6c9}
+.hero{margin-top:27px}.hero h2{font-size:clamp(24px,5vw,35px);margin:0 0 7px}.hero p{margin:0;color:#d5e0ea;font-size:14px}
+main{max-width:1080px;margin:auto;padding:20px 16px 50px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.search{flex:1;min-width:190px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:white}.select{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);font:inherit}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.tab{border:1px solid var(--line);background:white;color:var(--ink);border-radius:25px;padding:9px 15px;white-space:nowrap;font-weight:650;cursor:pointer}.tab.active{background:var(--navy);border-color:var(--navy);color:white}
+.info{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 15px}.info h3{margin:0;font-size:18px}.info span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 4px 15px #20324708}.photo{height:145px;background:#e8edf2;position:relative}.photo img{width:100%;height:100%;object-fit:cover;display:block}.leveltag{position:absolute;top:10px;left:10px;background:#172f49eF;color:white;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}.cardbody{padding:13px}.wordrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.word{font-size:20px;font-weight:800;color:#1b3b58}.translation{color:#64748b;font-size:13px;margin-top:3px}.meta{font-size:12px;color:#65758a;margin-top:9px;line-height:1.5}.example{background:#f5f7fa;border-radius:9px;padding:9px;margin-top:10px;font-size:12px;line-height:1.5}.example b{display:block;color:#234967}.actions{display:flex;gap:7px;margin-top:11px}.smallbtn{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px;cursor:pointer;color:var(--ink);font-weight:650}.smallbtn:hover{background:#f0f4f8}.listenbtn{background:#edf4fa;border-color:#cbdbea;color:#183b58}.fav{font-size:19px;border:0;background:transparent;cursor:pointer;color:#b5bec8}.fav.saved{color:#d49a31}.empty{grid-column:1/-1;text-align:center;background:white;padding:35px;border:1px dashed #cbd5e1;border-radius:15px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;max-width:620px;margin:5px auto}.panel h3{margin-top:0}.quizimg{width:100%;height:220px;object-fit:cover;border-radius:12px;background:#edf1f5}.choices{display:grid;gap:9px;margin-top:15px}.choice{padding:12px;border:1px solid var(--line);border-radius:10px;background:white;text-align:left;font:inherit;cursor:pointer}.choice:hover{border-color:#8ca5ba;background:#f7fafc}.result{margin-top:12px;font-weight:700}.primary{background:var(--navy);color:white;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.footer{text-align:center;color:#8290a0;font-size:12px;margin-top:30px}
+@media(max-width:520px){header{padding:18px 16px 23px}.pill{font-size:10px}.photo{height:135px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cardbody{padding:10px}.word{font-size:17px}.example{font-size:11px}.meta{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><div class="logo">D</div><div><h1>DeutschMe</h1><small>VISUAL WORTSCHATZ</small></div></div>
+    <div class="pill">🇩🇪 A1 – B2</div>
+  </div>
+  <div class="hero"><h2>Learn German with pictures.</h2><p>See it · Learn it · Remember it</p></div>
+</header>
+<main>
+  <div class="toolbar">
+    <input id="search" class="search" type="search" placeholder="Search German or English words…">
+    <select id="level" class="select" aria-label="Choose level">
+      <option value="All">All levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option>
+    </select>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="all">All words</button>
+    <button class="tab" data-tab="A1">A1</button><button class="tab" data-tab="A2">A2</button>
+    <button class="tab" data-tab="B1">B1</button><button class="tab" data-tab="B2">B2</button>
+    <button class="tab" data-tab="favorites">♥ Favorites</button><button class="tab" data-tab="quiz">Picture quiz</button>
+  </nav>
+  <div class="info"><h3 id="heading">Explore vocabulary</h3><span id="count"></span></div>
+  <section id="content" class="grid"></section>
+  <div class="footer">DeutschMe · Your daily German vocabulary companion</div>
+</main>
+<script>
+const words = [
+{id:1,level:"A1",category:"Food",de:"der Apfel",en:"apple",plural:"die Äpfel",example:"Ich esse jeden Tag einen Apfel.",translation:"I eat an apple every day.",img:"https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=700"},
+{id:2,level:"A1",category:"Home",de:"der Stuhl",en:"chair",plural:"die Stühle",example:"Der Stuhl steht am Tisch.",translation:"The chair is next to the table.",img:"https://images.unsplash.com/photo-1503602642458-232111445657?w=700"},
+{id:3,level:"A1",category:"Home",de:"das Haus",en:"house",plural:"die Häuser",example:"Mein Haus ist klein.",translation:"My house is small.",img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700"},
+{id:4,level:"A1",category:"Daily life",de:"das Wasser",en:"water",plural:"—",example:"Ich trinke viel Wasser.",translation:"I drink a lot of water.",img:"https://images.unsplash.com/photo-1523362628745-0c100150b504?w=700"},
+{id:5,level:"A1",category:"Family",de:"die Familie",en:"family",plural:"die Familien",example:"Meine Familie ist sehr nett.",translation:"My family is very kind.",img:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700"},
+{id:6,level:"A2",category:"Travel",de:"die Fahrkarte",en:"ticket",plural:"die Fahrkarten",example:"Ich kaufe eine Fahrkarte nach Berlin.",translation:"I am buying a ticket to Berlin.",img:"https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=700"},
+{id:7,level:"A2",category:"Daily life",de:"die Kleidung",en:"clothing",plural:"—",example:"冬 Im Winter brauche ich warme Kleidung.",translation:"In winter I need warm clothes.",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"},
+{id:8,level:"A2",category:"Work",de:"der Arbeitsplatz",en:"workplace",plural:"die Arbeitsplätze",example:"Mein Arbeitsplatz ist im Stadtzentrum.",translation:"My workplace is in the city centre.",img:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700"},
+{id:9,level:"A2",category:"Nature",de:"die Umwelt",en:"environment",plural:"—",example:"Wir müssen die Umwelt schützen.",translation:"We must protect the environment.",img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700"},
+{id:10,level:"B1",category:"Feelings",de:"die Erfahrung",en:"experience",plural:"die Erfahrungen",example:"Das war eine wichtige Erfahrung.",translation:"That was an important experience.",img:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"},
+{id:11,level:"B1",category:"Society",de:"die Möglichkeit",en:"possibility / opportunity",plural:"die Möglichkeiten",example:"Wir haben viele Möglichkeiten.",translation:"We have many possibilities.",img:"https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700"},
+{id:12,level:"B1",category:"Education",de:"die Voraussetzung",en:"requirement / prerequisite",plural:"die Voraussetzungen",example:"Gute Sprachkenntnisse sind eine wichtige Voraussetzung.",translation:"Good language skills are an important requirement.",img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700"},
+{id:13,level:"B2",category:"Society",de:"die Herausforderung",en:"challenge",plural:"die Herausforderungen",example:"Der Klimawandel ist eine große Herausforderung.",translation:"Climate change is a major challenge.",img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=700"},
+{id:14,level:"B2",category:"Work",de:"die Verantwortung",en:"responsibility",plural:"die Verantwortungen",example:"Jeder trägt Verantwortung für sein Handeln.",translation:"Everyone is responsible for their actions.",img:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700"},
+{id:15,level:"B2",category:"Society",de:"die Gleichberechtigung",en:"equality",plural:"—",example:"Gleichberechtigung ist in einer Gesellschaft wichtig.",translation:"Equality is important in a society.",img:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700"},
+{id:16,level:"B2",category:"Feelings",de:"die Enttäuschung",en:"disappointment",plural:"die Enttäuschungen",example:"Die Nachricht war eine große Enttäuschung.",translation:"The news was a big disappointment.",img:"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=700"}
+];
+const content=document.getElementById("content"), search=document.getElementById("search"), level=document.getElementById("level");
+let tab="all", quizIndex=0, quizDone=false;
+let favorites=JSON.parse(localStorage.getItem("deutschme-favorites")||"[]");
+function speak(textToRead){if(!("speechSynthesis" in window)){alert("Audio pronunciation is not supported in this browser. Try opening DeutschMe in Chrome.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(textToRead);u.lang="de-DE";u.rate=0.82;u.pitch=1;const voices=speechSynthesis.getVoices();const germanVoice=voices.find(v=>v.lang.toLowerCase().startsWith("de"));if(germanVoice)u.voice=germanVoice;speechSynthesis.speak(u);}
+function saveFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("deutschme-favorites",JSON.stringify(favorites));render();}
+function card(w){return `<article class="card"><div class="photo"><img src="${w.img}" alt="${w.en}" loading="lazy" onerror="this.style.display='none'"><span class="leveltag">${w.level} · ${w.category}</span></div><div class="cardbody"><div class="wordrow"><div class="word">${w.de}</div><button class="fav ${favorites.includes(w.id)?"saved":""}" onclick="saveFav(${w.id})" aria-label="Save favorite">${favorites.includes(w.id)?"♥":"♡"}</button></div><div class="translation">${w.en}</div><div class="meta"><b>Plural:</b> ${w.plural}</div><div class="example"><b>${w.example}</b>${w.translation}</div><div class="actions"><button class="smallbtn listenbtn" onclick="speak('${w.de.replace(/'/g,"\\'")}')">🔊 Hear word</button><button class="smallbtn" onclick="speak('${w.example.replace(/'/g,"\\'")}')">▶ Example</button><button class="smallbtn" onclick="saveFav(${w.id})">${favorites.includes(w.id)?"Saved":"♡ Save"}</button></div></div></article>`;}
+function render(){if(tab==="quiz"){renderQuiz();return;}let q=search.value.toLowerCase().trim();let list=words.filter(w=>(tab==="all"||tab==="favorites"||w.level===tab)&&(level.value==="All"||w.level===level.value)&&(tab!=="favorites"||favorites.includes(w.id))&&[w.de,w.en,w.category,w.example].join(" ").toLowerCase().includes(q));document.getElementById("heading").textContent=tab==="favorites"?"Your favorite words":tab==="all"?"Explore vocabulary":`${tab} vocabulary`;document.getElementById("count").textContent=`${list.length} words`;content.innerHTML=list.length?list.map(card).join(""):`<div class="empty">No words found. Try another search or save some favorites.</div>`;}
+function renderQuiz(){document.getElementById("heading").textContent="Picture quiz";document.getElementById("count").textContent="Choose the matching German word";let pool=words.filter(w=>level.value==="All"||w.level===level.value);if(!pool.length)pool=words;let w=pool[quizIndex%pool.length];let opts=[w,...pool.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3)].sort((a,b)=>a.id-b.id);content.innerHTML=`<div class="panel"><img class="quizimg" src="${w.img}" alt="Vocabulary picture"><h3>What is this in German?</h3><div class="choices">${opts.map(o=>`<button class="choice" onclick="checkAnswer(${o.id},${w.id},this)">${o.de}</button>`).join("")}</div><div id="result" class="result"></div><button class="primary" style="margin-top:15px" onclick="quizIndex++;renderQuiz()">Next question →</button></div>`;}
+function checkAnswer(chosen,correct,btn){let r=document.getElementById("result");if(chosen===correct){r.textContent="✓ Correct! Sehr gut!";r.style.color="#24845b";}else{r.textContent="Not quite. The correct answer is "+words.find(w=>w.id===correct).de+".";r.style.color="#b45349";}}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");tab=b.dataset.tab;render();}));
+search.addEventListener("input",render);level.addEventListener("change",render);render();
+</script>
+</body>
+</html>
